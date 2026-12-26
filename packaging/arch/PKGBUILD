@@ -3,7 +3,7 @@
 # installer for a phone connected by USB (needs "android-tools" for adb).
 #
 # Source is the local checkout of the platform repository src_android_ImageEditor (it contains src_ImageEditor as a
-# submodule; src_VkCanvasLbLaw and src_VulkanFontEngine are sibling checkouts next to it), so it works before and after a push:
+# submodule; src_VkCanvasLbLaw and src_VulkanFontEngine are nested submodules of src_ImageEditor/third_party), so it works before and after a push:
 #   IMGDITO_SRC=/path/to/src_android_ImageEditor makepkg -f
 # Building the APKs needs the Android SDK/NDK (ANDROID_HOME or local.properties) and slangc.
 pkgname=imgdito
