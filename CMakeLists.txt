@@ -4,7 +4,7 @@
 #
 #   cmake -S test_ImageEditor -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build && ctest --test-dir build
 # Needs src_ImageEditor with its submodules initialised (git submodule update --init --recursive), the sibling
-# engines (src_VkCanvasLbLaw, src_VulkanFontEngine; override IMGDITO_* below / VK_CANVAS_DIR, FONT_ENGINE_DIR),
+# engines (src_VkCanvasLbLaw: img_decode_kit; override with VK_CANVAS_DIR),
 # and qpdf + pdfimages (poppler) on PATH for the PDF tests.
 cmake_minimum_required(VERSION 3.22.1)
 project(imgdito_tests LANGUAGES C CXX)
@@ -21,7 +21,7 @@ if(NOT EXISTS "${IMGDITO_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${IMGDITO_SRC_D
     "Clone/place src_ImageEditor next to test_ImageEditor, or pass -DIMGDITO_SRC_DIR=/path/to/src_ImageEditor.")
 endif()
 
-# The sources (core, gui model, libjpeg-turbo, archive_engine, shared engines); the library targets
+# The sources (core, gui model; bundled libjpeg-turbo, freetype, src_ArchiveEngine; sibling src_VkCanvasLbLaw); the library targets
 # imgdito_core, imgdito_gui_model come from here.
 add_subdirectory("${IMGDITO_SRC_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/src")
 
